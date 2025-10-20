@@ -1,0 +1,1 @@
+Synthetic data are generated at runtime; no raw files are committed.

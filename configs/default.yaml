@@ -1,0 +1,30 @@
+seed: 42
+n_samples: 40000
+train_test_months: [0, 24]
+validation_months: [18, 24]
+model:
+  type: hgbdt  # options: logit, hgbdt
+  hgbdt:
+    max_depth: 6
+    learning_rate: 0.06
+    max_leaf_nodes: 31
+    min_samples_leaf: 50
+search:
+  enabled: true
+  n_trials: 20
+backtest:
+  window: 6
+  step: 3
+threshold:
+  objective: "f1"  # options: f1 or profit
+  profit_params:
+    approval_gain: 1.0
+    default_cost: 5.0
+stress:
+  scenarios:
+    Base: {"macro_unemp": 0.0, "dti": 0.0}
+    Mild_Downturn: {"macro_unemp": 1.5, "dti": 0.02}
+    Severe_Downturn: {"macro_unemp": 3.5, "dti": 0.05}
+report:
+  shap_samples: 3000
+  fairness_group: "region"
